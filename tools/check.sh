@@ -4,7 +4,7 @@
 #   SMOKE=1 bash tools/check.sh   # 3-minute check of the code path
 set -euo pipefail
 cd "$(dirname "$0")/.."
-source /scratch/mtech_shrinkhal/ml-projects/venv/bin/activate
+source "${LUNG_VENV:-$(dirname "$PWD")/ml-projects/venv}/bin/activate"
 # pull first, then restart on the FRESH copy of this script
 if [ "${LUNGDET_PULLED:-0}" != "1" ]; then git pull --ff-only; LUNGDET_PULLED=1 exec bash "$0" "$@"; fi
 source tools/pick_gpus.sh          # asks which GPUs to use

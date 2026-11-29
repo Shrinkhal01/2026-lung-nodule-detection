@@ -20,7 +20,7 @@ Flow:
 ## Decisions
 | Used | Why | Rejected alternative | Number that justified it |
 |---|---|---|---|
-| **`/scratch/mtech_shrinkhal`** for data, env, caches | `/home` is shared and full | `/home`; RAM-only streaming | `/home` **0.4 GiB** free vs `/scratch` **2,683 GiB** |
+| **`<scratch>`** for data, env, caches | `/home` is shared and full | `/home`; RAM-only streaming | `/home` **0.4 GiB** free vs `/scratch` **2,683 GiB** |
 | **idc-index** (public IDC bucket) | no login, parallel (s5cmd), resumable | NBIA Data Retriever (GUI + login) | speed test **4.94 MB/s**; full run **128 GB in 1 h 59 min = 18.0 MB/s average** (peak ~25.9) |
 | **Reuse the old venv** (copied to scratch, paths fixed with `sed`) | it already had **torch 2.14.1 + CUDA 13** | fresh torch install | PyPI here: **~0.14–0.19 MB/s** → torch (~2.5 GB) would take hours |
 | **`pip -c keep.txt`** | new packages must not silently replace torch/numpy | plain `pip install` | prevention, NOT MEASURED |

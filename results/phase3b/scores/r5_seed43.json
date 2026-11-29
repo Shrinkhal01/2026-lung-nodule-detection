@@ -12,5 +12,5 @@
     "8": 0.891156462585034
   },
   "train_seconds": 508,
-  "checkpoint": "/scratch/mtech_shrinkhal/checkpoints/r5_seed43.pth"
+  "checkpoint": "<scratch>/checkpoints/r5_seed43.pth"
 }
