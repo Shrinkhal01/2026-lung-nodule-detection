@@ -29,5 +29,5 @@
     }
   ],
   "train_seconds": 1877,
-  "checkpoint": "/scratch/mtech_shrinkhal/checkpoints/r5_long_seed42.pth"
+  "checkpoint": "<scratch>/checkpoints/r5_long_seed42.pth"
 }

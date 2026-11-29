@@ -15,8 +15,8 @@ Each phase: branch → work → notes (`docs/phases/PHASE_N.md`) → PR → merg
 |---|---|
 | **Mac** `~/Shrinkhal-Github/Projects/2026-lung-nodule-detection` | code, docs, tests (`source .venv/bin/activate`) |
 | **GitHub** `Shrinkhal01/2026-lung-nodule-detection` (public) | code + small results |
-| **Server** `/scratch/mtech_shrinkhal/2026-lung-nodule-detection` | the repo clone (only `git pull`, never commit) |
-| **Server** `/scratch/mtech_shrinkhal/lidc_raw/` | LIDC-IDRI CT scans (125 GB) |
+| **Server** `<scratch>/2026-lung-nodule-detection` | the repo clone (only `git pull`, never commit) |
+| **Server** `<scratch>/lidc_raw/` | LIDC-IDRI CT scans (125 GB) |
 | **Server env** | `lungenv` (venv on scratch: torch 2.14 + CUDA 13, Python 3.13) |
 
 ## Daily commands
@@ -48,4 +48,4 @@ git cc "feat: ..."                                         # commit with Claude 
 - Candidate size cap must be **≥ 50 mm** (48 GT nodules > 30 mm, max 46.8 mm) → done in Phase 2 (LoG sigmas up to ~45 mm).
 - **5 broken masks** (0619, 0697, 0403, 0523, 0655): report their candidate counts separately in Phase 2.
 - Recall ceiling **99.6%** (5 GT nodules outside the mask).
-- Server results: `/scratch/mtech_shrinkhal/lungdet_results/` → Mac with `bash tools/pull_results.sh`.
+- Server results: `<scratch>/lungdet_results/` → Mac with `bash tools/pull_results.sh`.

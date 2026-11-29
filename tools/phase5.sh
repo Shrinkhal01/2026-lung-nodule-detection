@@ -5,7 +5,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 : "${LUNG_SERVER:?set LUNG_SERVER first (see the top of tools/pull_results.sh)}"
-SRV=/scratch/mtech_shrinkhal
+: "${LUNG_REMOTE_ROOT:?set LUNG_REMOTE_ROOT first (see the top of tools/pull_results.sh)}"
+SRV="$LUNG_REMOTE_ROOT"
 SERIES=1.3.6.1.4.1.14519.5.2.1.6279.6001.693480911433291675609148051914     # LIDC-IDRI-0405, TEST split, 2 radiologist nodules (8.4 + 8.4 mm)
 mkdir -p data/phase5_local results/phase5
 [ -f data/phase5_local/val_meta.parquet ] || rsync -avP --bwlimit=5000 "$LUNG_SERVER:$SRV/patches/val_meta.parquet" data/phase5_local/

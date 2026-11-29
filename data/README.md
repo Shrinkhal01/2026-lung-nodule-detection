@@ -3,7 +3,7 @@
 **No data in git.** Real data lives on the GPU server:
 
 ```text
-/scratch/mtech_shrinkhal/
+<scratch>/
 ├── lidc_raw/        ← CT scans (DICOM) from IDC, about 124 GB if all are downloaded
 ├── cache/           ← HU, 1 mm, lung mask per scan (.npz)
 ├── candidates/      ← candidates.csv + 32 mm cubes
