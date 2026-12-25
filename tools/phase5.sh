@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# MAC ONLY. Phase 5 check that never runs anything on the college server (no GPU, no tmux, no jobs).
+# MAC ONLY. Phase 5 check that never runs anything on the GPU server (no GPU, no tmux, no jobs).
 # The server is only READ twice by rsync: one small parquet and ONE scan cache (~25 MB). Needs LUNG_SERVER (as tools/pull_results.sh).
 #   bash tools/phase5.sh            (about 10-15 min on the Mac CPU; plug in the charger)
 set -euo pipefail

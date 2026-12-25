@@ -46,3 +46,20 @@ def bootstrap_cpm(tables_by_model, n_boot=1000, seed=0):
 def ci(values, level=0.95):
     lo, hi = np.quantile(values, [(1 - level) / 2, 1 - (1 - level) / 2])
     return float(lo), float(hi)
+
+
+def difference_wording(low, high):
+    """Turn the 95% CI of a difference (low to high) into words. The rule:
+    1. The CI includes 0                     -> no proven difference.
+    2. The CI misses 0 by less than 0.01 CPM -> small, weakly supported difference.
+    3. The CI misses 0 by 0.01 CPM or more   -> clear difference.
+    """
+    if low > 0:
+        distance_from_zero = low          # the whole CI is above 0
+    elif high < 0:
+        distance_from_zero = -high        # the whole CI is below 0
+    else:
+        return "no proven difference"
+    if distance_from_zero < 0.01:
+        return "small, weakly supported difference"
+    return "clear difference"

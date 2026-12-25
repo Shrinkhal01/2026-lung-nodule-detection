@@ -4,7 +4,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from lungdet.rate.bootstrap import bootstrap_cpm, ci, per_scan_tables
+from lungdet.rate.bootstrap import bootstrap_cpm, ci, difference_wording, per_scan_tables
 from lungdet.rate.froc import cpm_from_scores, froc
 
 
@@ -35,3 +35,15 @@ def test_bootstrap_is_paired_and_reproducible():
     assert np.allclose(a["m"], a["same"]) and np.allclose(a["m"], b["m"])
     lo, hi = ci(a["m"])
     assert 0 <= lo <= hi <= 1
+
+
+def test_difference_wording_never_overstates():
+    # 1) the CI includes 0 (touching 0 counts as including it)
+    assert difference_wording(-0.02, 0.05) == "no proven difference"
+    assert difference_wording(0.0, 0.05) == "no proven difference"
+    # 2) the CI misses 0, but by less than 0.01 (the first line is our real R5 - R2 result)
+    assert difference_wording(0.001, 0.078) == "small, weakly supported difference"
+    assert difference_wording(-0.078, -0.001) == "small, weakly supported difference"
+    # 3) the CI stays at least 0.01 away from 0
+    assert difference_wording(0.01, 0.08) == "clear difference"
+    assert difference_wording(-0.08, -0.01) == "clear difference"
