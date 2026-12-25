@@ -4,6 +4,7 @@
 
 > **v1.0 · research prototype, not a medical device.** Finds what **3 of 4 radiologists agreed is a nodule (≥ 3 mm)** in a full chest CT. It says nothing about cancer.
 > Every number below comes from a script in this repo; the evidence is in [`docs/REALITY_CHECK.md`](docs/REALITY_CHECK.md).
+> **Which version?** The results and the weights belong to release **v1.0**. The DOI above and `CITATION.cff` point to **v1.0.1**. Releases v1.0.1 and v1.0.2 changed only documents and project files, not the code or the results.
 
 ---
 
