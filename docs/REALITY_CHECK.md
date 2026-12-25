@@ -11,7 +11,7 @@
 - This is a **research prototype** that finds **≥ 3 mm lung nodules that ≥ 3 of 4 LIDC radiologists agreed on**, in CT scans from **one public dataset**.
 - It works **clearly better than no learning** (TEST CPM **0.823** vs **0.058**) and finds **83.6%** of nodules at **1 false alarm per scan**.
 - **The "advanced ML" on top of a plain 3D CNN did not help beyond noise on VAL** (R3, R5, R6, R7). The shipped HUSH model (R5) is **a choice**, not a proven win: on TEST it is **+0.026 CPM [+0.001, +0.078]** over the plain CNN, and on VAL they **tied**.
-- **Nothing here is validated outside LIDC-IDRI.** The shipped `predict.py` adds a threshold and a merge step that **TEST did not measure**, and it has **only been run end to end on a synthetic phantom** (random weights), not on a real new scan.
+- **Nothing here is validated outside LIDC-IDRI.** The shipped `predict.py` adds a threshold and a merge step that **TEST did not measure**, and it has been run on **only one real scan** (LIDC-IDRI-0405, a TEST scan), starting from its cached `.npz`. It has **not been run on a raw DICOM folder of a real scan**.
 - It says **nothing about cancer** and **is not a medical device**.
 
 ## 2. What it does / what it does not

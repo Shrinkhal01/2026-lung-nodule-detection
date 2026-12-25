@@ -37,7 +37,7 @@ gh release download v1.0 -p "lungdet-v1.0-hush-r5-weights.zip" && unzip lungdet-
 python predict.py /path/to/dicom_folder --fp-per-scan 1 --out out/     # -> out/findings.csv, findings.png, summary.json
 ```
 
-- **Input:** a folder of DICOM slices (needs `pydicom`), or a cached `.npz` from `scripts/03_isolate.py`.
+- **Input:** a folder of DICOM slices (needs `pydicom`), or a cached `.npz` from `scripts/03_isolate.py`. The DICOM reader was tested only on a **synthetic** series. The one real scan we ran was a **cached `.npz`**.
 - **Output:** one row per finding (rank, probability, size estimate, voxel coordinates in the original scan) + a picture.
 - **`--fp-per-scan`** picks the operating point (1/8 … 8). Thresholds are picked on **VAL**, never on TEST.
 - **`--explain 3`** adds occlusion maps (where the model looked) for the top 3 findings.
@@ -135,8 +135,8 @@ python scripts/13_make_figures.py && python -m pytest tests/ -q
 
 - **Tests:** 42 pass on CPU in about 16 s (synthetic chest phantom, DICOM round trip, threshold maths, full chain with random weights). Without PyTorch the torch tests **skip**.
 - **Tested versions:** Python 3.13, torch 2.14–2.15, numpy 2.5, scipy 1.18, pandas 3.0, pydicom 3.0, gradio 6.31. Looser ranges are in `requirements.txt`.
-- **Tested once:** one real TEST scan (LIDC-IDRI-0405) through `predict.py` end to end on a Mac CPU: both radiologist nodules (8.4 mm) found, 1 false alarm at the 1 FP/scan point. One scan says nothing about the CPM.
-- **Not tested here:** Windows, Apple-GPU (MPS) runs, raw DICOM folders on real data.
+- **Tested once:** one real TEST scan (LIDC-IDRI-0405) through `predict.py` on a Mac CPU, starting from its cached `.npz` (1 mm voxels and lung mask already made): both radiologist nodules (8.4 mm) found, 1 false alarm at the 1 FP/scan point. One scan says nothing about the CPM.
+- **Not tested here:** Windows, Apple-GPU (MPS) runs, `predict.py` on a raw DICOM folder of a real scan.
 
 ---
 
