@@ -195,7 +195,7 @@
 | **`device.py`: CUDA → MPS → CPU, `FORCE_CPU=1`** | runs on a laptop and the H200 server | GPU required | 41 tests pass on CPU in 16 s |
 | **pydicom optional, clear error if missing** | `.npz` path works without it | hard dependency | 8 of 10 ship tests run without torch and pydicom |
 | **Occlusion `batch` argument (512 GPU / 16 CPU)** | CPU run was **killed** at 512 | keep 512 | exit 137 → works at 16; Phase 4 callers unchanged (default 512) |
-| **Phase 5 runs on the Mac**: `tools/phase5.sh` rsyncs `val_meta.parquet` + ONE scan cache; Gradio on localhost; no SHAP bars | college GPU is shared (no jobs/tmux); final model is the CNN ensemble (R1 XGBoost VAL CPM 0.275) | run on the server; public Gradio link | gradio 6.31.0 built + callbacks run headless; 2 rsync reads |
+| **Phase 5 runs on the Mac**: `tools/phase5.sh` rsyncs `val_meta.parquet` + ONE scan cache; Gradio on localhost; no SHAP bars | GPU server is shared (no jobs/tmux); final model is the CNN ensemble (R1 XGBoost VAL CPM 0.275) | run on the server; public Gradio link | gradio 6.31.0 built + callbacks run headless; 2 rsync reads |
 | **Figures from result files; FROC from the 7 measured points** | saved FROC CSV is a 500-point sample out to 2,650 FP/scan | plot the CSV | 2nd CSV point is already at 3.4 FP/scan |
 | **Weights as Release assets (R5 × 5 seeds, R2 × 5 optional)** | `.gitignore` blocks `*.pth` | commit / LFS | 14.09 MB per file |
 | **Reality-check doc with Wilson + bootstrap CIs, 10 failures, 10 questions** | no number without a source | one headline number | `docs/REALITY_CHECK.md` |
