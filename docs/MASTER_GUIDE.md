@@ -195,7 +195,7 @@ Each layer: **what → why (because) → how it was checked → file**.
 
 ## Part G · Learning path (do these, in order)
 
-1. **Run the tests:** `python -m pytest tests/ -q` → 41 pass in ~16 s on a CPU. Read one test per layer.
+1. **Run the tests:** `python -m pytest tests/ -q` → 42 pass in ~16 s on a CPU. Read one test per layer.
 2. **Hand-draw the funnel** (§4) and the FINDERS table from memory → compare with §B.
 3. **Re-derive CPM** (§3) with the 7 numbers → get 0.823.
 4. **Read `Small3DNet`** and compute the shapes: 32³ → 16³ → 8³ → 4³ with 256 channels.

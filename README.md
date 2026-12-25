@@ -133,7 +133,7 @@ bash tools/phase5.sh                  # thresholds per false-alarm rate (VAL onl
 python scripts/13_make_figures.py && python -m pytest tests/ -q
 ```
 
-- **Tests:** 41 pass on CPU in about 16 s (synthetic chest phantom, DICOM round trip, threshold maths, full chain with random weights). Without PyTorch the torch tests **skip**.
+- **Tests:** 42 pass on CPU in about 16 s (synthetic chest phantom, DICOM round trip, threshold maths, full chain with random weights). Without PyTorch the torch tests **skip**.
 - **Tested versions:** Python 3.13, torch 2.14–2.15, numpy 2.5, scipy 1.18, pandas 3.0, pydicom 3.0, gradio 6.31. Looser ranges are in `requirements.txt`.
 - **Tested once:** one real TEST scan (LIDC-IDRI-0405) through `predict.py` end to end on a Mac CPU: both radiologist nodules (8.4 mm) found, 1 false alarm at the 1 FP/scan point. One scan says nothing about the CPM.
 - **Not tested here:** Windows, Apple-GPU (MPS) runs, raw DICOM folders on real data.

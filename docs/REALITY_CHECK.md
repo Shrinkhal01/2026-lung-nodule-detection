@@ -54,7 +54,7 @@ All on **TEST = 135 scans, 225 nodules**, from `results/phase4/test_metrics.json
 | R2 plain 3D CNN | 0.797 [0.725, 0.847] | 0.778 | strong baseline |
 | **R5 HUSH** | **0.823 [0.767, 0.868]** | 0.779 | **CI overlaps R2 heavily** |
 
-- **R5 vs R2:** the paired difference's lower bound is **+0.001**. Plainly: **the advantage is small and weakly supported**, and the auto-written line in `results/phase4/test_report.md` ("a real difference") overstates it.
+- **R5 vs R2:** the paired difference's lower bound is **+0.001**. Plainly: **the advantage is small and weakly supported**. The auto-written line in `results/phase4/test_report.md` says the same: the script may write "clear difference" only when the whole CI is at least **0.01** away from 0.
 - **Seed noise:** single seeds move by about ±0.01 CPM (R2 0.760 ± 0.013, R5 0.768 ± 0.012), which is as big as any rung's gain on VAL.
 - **All of the gain on TEST sits at the strictest setting:** 1/8 FP/scan → **70.2% vs 59.1%**. At 1 FP/scan they are **83.6% vs 83.1%**.
 

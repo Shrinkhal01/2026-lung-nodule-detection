@@ -13,7 +13,7 @@ import pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from lungdet.common.config import load_config  # noqa: E402
 from lungdet.discard.models import model_specs  # noqa: E402
-from lungdet.rate.bootstrap import bootstrap_cpm, ci, per_scan_tables  # noqa: E402
+from lungdet.rate.bootstrap import bootstrap_cpm, ci, difference_wording, per_scan_tables  # noqa: E402
 from lungdet.rate.froc import RATES, froc  # noqa: E402
 
 
@@ -96,7 +96,7 @@ def main():
              "95% CIs from 1,000 bootstrap resamples of test scans", "",
              *md(pd.DataFrame(rows)), "",
              f"- **{main_model} − R2 = {res[main_model]['cpm'] - res['R2']['cpm']:+.3f}**, 95% CI **{d_lo:+.3f} to {d_hi:+.3f}** "
-             f"→ {'a real difference' if d_lo > 0 or d_hi < 0 else 'the CI includes 0: NO proven difference'}", "",
+             f"→ {difference_wording(d_lo, d_hi)}", "",
              f"## {main_model}: recall by nodule size (TEST)", "", *md(by_size), "",
              "- `candidate` = found by Phase 2 at all; `found_at_1FP` = still found when the model allows 1 false alarm per scan.",
              "", "![FROC](froc_test.png)"]
